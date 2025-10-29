@@ -46,7 +46,10 @@ class _HomePageState extends State<HomePage> {
           ),
           centerTitle: true,
           actions: const [
-            Icon(Icons.notifications, color: Colors.black),
+            Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Icon(Icons.notifications, color: Colors.black),
+            ),
           ],
         ),
         body: viewmodel.isLoading.value

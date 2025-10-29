@@ -17,8 +17,10 @@ class _CategoriesSectionsState extends State<CategoriesSections> {
   @override
   void initState() {
     super.initState();
-    
-    viewmodel.Homecategories(); // fetch categories
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+         viewmodel.Homecategories(); // fetch categories
+    },);
+ 
   }
 
   @override

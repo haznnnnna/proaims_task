@@ -19,7 +19,10 @@ class _FeaturedProductsState extends State<FeaturedProducts> {
   @override
   void initState() {
     super.initState();
-    viewmodel.HomeProducts();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+       viewmodel.HomeProducts();
+    },);
+   
     
   }
 
@@ -129,7 +132,7 @@ class _FeaturedProductsState extends State<FeaturedProducts> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.grey.shade200,
-        borderRadius: BorderRadius.circular(8),
+      
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -139,9 +142,7 @@ class _FeaturedProductsState extends State<FeaturedProducts> {
               Container(
                 height: 120,
                 decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(8),
-                  ),
+                  
                   image: DecorationImage(
                     image: NetworkImage(imageUrl),
                     fit: BoxFit.cover,

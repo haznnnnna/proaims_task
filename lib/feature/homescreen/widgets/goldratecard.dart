@@ -13,14 +13,12 @@ class GoldrateCard extends StatefulWidget {
 }
 
 class _GoldrateCardState extends State<GoldrateCard> {
-  final HomedashboardViewModel viewmodel = Get.put(HomedashboardViewModel());
+  final HomedashboardViewModel viewmodel = Get.find();
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-        viewmodel.homeDashboard();
-    },);
+
   
   }
 
@@ -41,7 +39,7 @@ class _GoldrateCardState extends State<GoldrateCard> {
                   flex: 5,
                   child: Container(
                     color: Colors.black,
-                    padding: const EdgeInsets.all(8),
+                    padding: const EdgeInsets.all(12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -76,7 +74,7 @@ class _GoldrateCardState extends State<GoldrateCard> {
               flex: 5,
               child: Container(
                 color: Colors.black,
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -133,7 +131,7 @@ class _GoldrateCardState extends State<GoldrateCard> {
                           '₹${data?.silverTodayRate ?? '--'}',
                           '8 Gram',
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: 18),
                         Row(
                           children: [
                             const Text(
@@ -144,7 +142,7 @@ class _GoldrateCardState extends State<GoldrateCard> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            const SizedBox(width: 6),
+                            const SizedBox(width: 8),
                             Icon(
                               Icons.arrow_upward,
                               color: Colors.green.shade400,
